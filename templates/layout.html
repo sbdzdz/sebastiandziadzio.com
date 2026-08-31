@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title_tag}}</title>
+<meta name="description" content="{{description}}">
+<meta name="author" content="Sebastian Dziadzio">
+<link rel="canonical" href="{{canonical}}">
+<!-- Apply the stored theme before first paint so there is no flash. -->
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Sebastian Dziadzio" href="/feed.xml">
+<link rel="icon" href="/images/favicon/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Sebastian Dziadzio">
+<meta property="og:type" content="{{og_type}}">
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:site_name" content="Sebastian Dziadzio">
+<meta property="og:image" content="https://sebastiandziadzio.com/images/me.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@sbdzdz">
+<meta name="twitter:creator" content="@sbdzdz">
+<meta name="twitter:image" content="https://sebastiandziadzio.com/images/me.jpg">
+<meta name="google-site-verification" content="0tJVN22EZYWN84z1dZcUw39QSoOYTC8AqmatNBV9l1w">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="site-header__row">
+      <a class="site-title" href="/" rel="home"{{home_current}}>Sebastian Dziadzio</a>
+      <div class="site-nav-group">
+        <nav class="site-nav" aria-label="Main">
+{{nav}}
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-1-14h2v3.5h-2zm0 17.5h2V22h-2zM1 11h3.5v2H1zm18.5 0H23v2h-3.5zM4.2 5.6l1.4-1.4 2.5 2.5-1.4 1.4zM16 18.7l1.4-1.4 2.5 2.5-1.5 1.4zM17.4 8.1 16 6.7l2.5-2.5 1.4 1.4zM5.6 19.8 4.2 18.4l2.5-2.5 1.4 1.4z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 2a9 9 0 1 0 9.7 12.1 7.5 7.5 0 0 1-9.7-9.7c0-.8.1-1.6.3-2.4a9.6 9.6 0 0 0-.3 0z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="site-header__icons">
+      <div class="social">
+        <a href="mailto:sebastian.dziadzio@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 2.75h24L12 12.9zm0 3.2 12 10.15 12-10.15v15.3H0z"/></svg></a>
+        <a href="https://linkedin.com/in/sebastiandziadzio" aria-label="LinkedIn" rel="me"><svg viewBox="-2.77 -2.77 29.54 29.54" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://scholar.google.com/citations?user=8vAIQXoAAAAJ" aria-label="Google Scholar"><svg viewBox="-2.05 -2.05 28.10 28.10" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+        <a href="https://github.com/sbdzdz" aria-label="GitHub" rel="me"><svg viewBox="-1.38 -1.38 26.75 26.75" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+        <a href="https://x.com/sbdzdz" aria-label="X" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+{{content}}
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">&copy; {{year}} Sebastian Dziadzio</div>
+</footer>
+
+<script>
+(function () {
+  var b = document.getElementById("theme-toggle");
+  if (!b) return;
+  b.addEventListener("click", function () {
+    var d = document.documentElement;
+    var next = d.dataset.theme === "light" ? "dark" : "light";
+    d.dataset.theme = next;
+    b.setAttribute("aria-label", next === "light" ? "Switch to dark mode" : "Switch to light mode");
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

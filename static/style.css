@@ -1,0 +1,365 @@
+/* ============================================================
+   sebastiandziadzio.com
+   Dark by default; light via [data-theme="light"].
+   No webfonts, no external requests.
+   ============================================================ */
+
+:root {
+  --font-prose: ui-serif, Charter, "Iowan Old Style", Georgia, Cambria, "Times New Roman", serif;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type scale. One ramp drives every size: --fluid runs 0 -> 1rem between a
+     20rem and an 80rem viewport, so each size below reads as "starts here,
+     grows by this much" instead of five separately tuned clamps.
+     Small screens: 13 / 17 / 19 / 22 / 28px.  Past 1280px: 16.7 / 22 / 25.5 / 32.4 / 46.3px. */
+  --fluid: clamp(0rem, (100vw - 20rem) / 60, 1rem);
+  --text-sm:   calc(0.8125rem + var(--fluid) * 0.23);
+  --text-base: calc(1.0625rem + var(--fluid) * 0.3125);
+  --text-lg:   calc(1.1875rem + var(--fluid) * 0.406);
+  --text-xl:   calc(1.375rem  + var(--fluid) * 0.653);
+  --text-2xl:  calc(1.75rem   + var(--fluid) * 1.144);
+
+  /* One column for the whole site: header, entries, prose and footer all span
+     it, so every left and right edge lines up and the page centres as a block.
+     Sized for readable prose; the longest entry titles wrap onto a second line. */
+  --measure: 64rem;
+  --gutter: clamp(1.15rem, 4vw, 2rem);
+
+  /* dark (default) */
+  --bg: #15171b;
+  --surface: #1d2026;
+  --text: #e8e8e4;
+  --muted: #9c9c95;
+  --border: #2c3038;
+  --link: #7fb3e8;
+  --link-hover: #a9cef5;
+  --selection: #2c4a68;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #fdfdfb;
+  --surface: #f3f3ef;
+  --text: #1b1b19;
+  --muted: #6a6a64;
+  --border: #e3e3dd;
+  --link: #1057a8;
+  --link-hover: #0a3f7d;
+  --selection: #cfe3f5;
+  color-scheme: light;
+}
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, ul, ol, figure, blockquote, pre { margin: 0; }
+img, svg, video { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* ---------- base ---------- */
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-prose);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+::selection { background: var(--selection); }
+
+.wrap {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- header ---------- */
+.site-header { padding-top: clamp(1.5rem, 4vw, 2.5rem); padding-bottom: clamp(1.75rem, 5vw, 3rem); }
+
+.site-header__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.site-title {
+  font-family: var(--font-prose);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  text-transform: lowercase;
+}
+
+/* nav labels and the theme toggle travel together at the end of the header row */
+.site-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 1.35rem;
+  flex-wrap: wrap;
+  font-family: var(--font-prose);
+  font-size: var(--text-lg);
+}
+
+.site-nav {
+  display: flex;
+  gap: 0.25rem 1.25rem;
+  flex-wrap: wrap;
+  text-transform: lowercase;
+}
+/* the wordmark is the link to the home page, so it takes the nav's highlight
+   logic: muted by default, brighter for the page you are on, rule on hover */
+.site-title,
+.site-nav a {
+  color: var(--muted);
+  /* an underline rather than a border-bottom: a border sits below the font's
+     descent metric, an underline is placed from the baseline, so it can ride
+     closer to the word. skip-ink off keeps it a continuous rule. */
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.34em;   /* below 0.30em the p/g tails touch the rule */
+  /* the rule is not transitioned: it would otherwise fade in on the page you
+     just clicked to, as hover resolves after the new document's first paint. */
+  transition: color 120ms ease;
+}
+/* the current page is marked by the brighter label alone; the rule is a hover affordance */
+.site-title[aria-current="page"],
+.site-nav a[aria-current="page"] { color: var(--text); }
+/* last, so hovering the current page still responds; currentColor keeps the
+   rule under the text in both themes */
+.site-title:hover,
+.site-nav a:hover { color: var(--text); text-decoration-color: currentColor; }
+
+/* social row — secondary to the nav, so the glyphs stay small */
+.site-header__icons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.85rem;
+}
+.social { display: flex; align-items: center; gap: 0.25rem; margin-inline-end: -0.4rem; }
+.social a {
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 0.4rem;          /* invisible, but keeps the tap target >= 24px */
+  opacity: 0.82;
+  transition: opacity 120ms ease, color 120ms ease;
+}
+.social a:hover { opacity: 1; color: var(--link); }
+.social svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+
+/* the toggle reads as part of the nav, so it takes the nav's colours */
+.theme-toggle {
+  color: var(--muted);
+  padding: 0.2rem;
+  /* cancel the padding on the outer side, as .social does, so the glyph's ink
+     lines up with the email icon below it on the column edge */
+  margin-inline-end: -0.2rem;
+  transition: color 120ms ease;
+}
+.theme-toggle:hover { color: var(--text); }
+.theme-toggle svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+
+/* only offer the toggle if the script that powers it ran */
+.theme-toggle { display: none; }
+:root.js .theme-toggle { display: grid; place-items: center; }
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+@media (max-width: 34em) {
+  .site-header__row { justify-content: center; text-align: center; }
+  .site-nav-group, .site-nav { justify-content: center; }
+  .site-header__icons { justify-content: center; }
+  .social { margin-inline: -0.4rem; }
+  .theme-toggle { margin-inline-end: 0; }   /* centred here, so nothing to cancel */
+}
+
+/* ---------- main / footer ---------- */
+main { flex: 1 0 auto; padding-bottom: clamp(3rem, 8vw, 5rem); }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 1.4rem;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* ---------- links ---------- */
+a { color: var(--link); }
+main a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+}
+main a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- headings ----------
+   Margins are scoped, never global, so they can't leak into list entries. */
+h1, h2, h3, h4 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--text-2xl); margin-bottom: 1.1rem; }
+
+p { text-wrap: pretty; }
+strong { font-weight: 650; }
+small, .muted { font-size: var(--text-sm); color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--border); margin-block: 2.5em; }
+
+/* ---------- home ---------- */
+.avatar {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  margin-bottom: 1.75rem;
+}
+.home-prose p { margin-top: 1.05em; }
+
+/* ---------- entry lists: papers, talks, posts ----------
+   Three tight lines per entry, one clear gap between entries,
+   a bigger gap between years. No rules, no uppercase micro-labels. */
+.year {
+  font-size: var(--text-lg);
+  margin-top: 2.6rem;
+  margin-bottom: 1.15rem;
+}
+.entry { margin-bottom: 1.45rem; }
+.entry :is(h2, h3, p) { margin: 0; font-family: inherit; }
+.entry__title {
+  font-family: var(--font-prose);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+/* the supporting lines sit at body size; weight alone separates them from the title */
+.entry__meta, .entry__venue { line-height: 1.45; }
+.entry__venue { color: var(--muted); }
+.entry--nolink .entry__title { color: var(--text); }
+.footnote-note { margin-top: 2.5rem; }
+
+/* ---------- post ---------- */
+.post-header { margin-bottom: 2rem; }
+.post-header h1 { margin-bottom: 0.35rem; }
+.post-meta { font-size: var(--text-sm); color: var(--muted); }
+
+.post-content > :first-child { margin-top: 0; }
+.post-content h2 { font-size: var(--text-xl); margin-top: 2.3em; margin-bottom: 0.5em; }
+.post-content h3 { font-size: var(--text-lg); margin-top: 1.9em; margin-bottom: 0.45em; }
+.post-content :is(p, ul, ol, blockquote, pre, figure, table) { margin-block: 1.1em; }
+.post-content :is(ul, ol) { padding-left: 1.35em; }
+.post-content li + li { margin-top: 0.3em; }
+
+blockquote {
+  padding-left: 1.1em;
+  border-left: 2px solid var(--border);
+  color: var(--muted);
+  font-style: italic;
+}
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+sup { line-height: 0; }
+
+/* ---------- math (pandoc --mathml) ---------- */
+math { font-size: 1.02em; }
+math[display="block"] { display: block; margin-block: 1.5em; overflow-x: auto; max-width: 100%; }
+.post-content p:has(> math[display="block"]) {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1.5em;
+}
+.post-content p:has(> math[display="block"]) > math[display="block"] { margin-block: 0; }
+
+/* ---------- code ---------- */
+code, pre, kbd, samp { font-family: var(--font-mono); }
+code { font-size: 0.875em; }
+:is(p, li, td) > code {
+  background: var(--surface);
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+div.sourceCode, pre:not(.sourceCode) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+.post-content div.sourceCode pre,
+div.sourceCode pre { margin: 0; padding: 0; background: none; border: 0; overflow: visible; }
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+pre a { color: inherit; text-decoration: none; }
+
+pre :is(.co, .cm) { color: var(--muted); font-style: italic; }
+pre :is(.kw, .cf) { color: #d99ad3; font-weight: 600; }
+pre :is(.dt, .bu) { color: #79c6e8; }
+pre :is(.dv, .fl, .bn, .st, .ch, .vs) { color: #86cfa4; }
+pre :is(.op, .sc) { color: var(--muted); }
+pre .fu { color: #e8a97e; }
+pre :is(.er, .al) { color: #e8827c; font-weight: 600; }
+:root[data-theme="light"] pre :is(.kw, .cf) { color: #a4429a; }
+:root[data-theme="light"] pre :is(.dt, .bu) { color: #0a6f9c; }
+:root[data-theme="light"] pre :is(.dv, .fl, .bn, .st, .ch, .vs) { color: #16794a; }
+:root[data-theme="light"] pre .fu { color: #b0522a; }
+:root[data-theme="light"] pre :is(.er, .al) { color: #c0322b; }
+
+/* ---------- figures & tables ---------- */
+figure { margin-inline: 0; }
+figure :is(img, video) { margin-inline: auto; border-radius: 4px; }
+figcaption { font-size: var(--text-sm); color: var(--muted); text-align: center; margin-top: 0.6rem; }
+
+table { display: block; overflow-x: auto; border-collapse: collapse; width: 100%; font-size: var(--text-sm); }
+th, td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; }
+th { font-family: var(--font-ui); font-weight: 600; }
+
+/* ---------- footnotes ---------- */
+.footnotes {
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.footnotes hr { display: none; }
+.footnotes ol { padding-left: 1.2em; }
+a.footnote-back { text-decoration: none; margin-left: 0.3em; }
+
+/* ---------- a11y ---------- */
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--bg); color: var(--text);
+             padding: 0.6rem 1rem; z-index: 10; border: 1px solid var(--border); }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .site-nav, .social, .site-footer, .skip-link, .theme-toggle { display: none; }
+  main a { text-decoration: none; color: #000; }
+}
